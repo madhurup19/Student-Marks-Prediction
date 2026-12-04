@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Marks Predictor</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #eaf0f8;
+    text-align: center;
+    padding: 30px;
+}
+
+.container {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+input {
+    padding: 12px;
+    margin: 10px;
+    width: 80%;
+}
+
+button {
+    background: blue;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.result, .history {
+    background: #e0f2fe;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+a {
+    display: inline-block;
+    margin: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Marks Predictor</h1>
+
+<p>Predict academic performance using Machine Learning.</p>
+
+<form method="POST">
+
+<input type="text" name="name"
+placeholder="Enter Student Name" required>
+
+<input type="number" name="study_hours"
+placeholder="Enter Study Hours"
+min="0" max="24" step="0.1" required>
+
+<button type="submit">Predict Marks</button>
+
+</form>
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+{% if prediction is not none %}
+
+<div class="result">
+
+<h2>Hello {{ name }}!</h2>
+
+<h1>{{ prediction }} / 100</h1>
+
+<h3>{{ performance }}</h3>
+
+<p>{{ suggestion }}</p>
+
+</div>
+
+{% endif %}
+
+<div class="history">
+
+<h2>Prediction History</h2>
+
+{% for item in history %}
+
+<p>
+{{ item.name }} |
+{{ item.hours }} Hours |
+{{ item.marks }} Marks
+</p>
+
+{% else %}
+
+<p>No prediction history available.</p>
+
+{% endfor %}
+
+<a href="/chart">View Performance Chart</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
